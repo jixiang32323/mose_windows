@@ -1,0 +1,74 @@
+{
+  "name": "mose-ai-desktop",
+  "version": "1.0.0",
+  "description": "Mose — 本地优先的 AI 工作台",
+  "main": "electron/main.js",
+  "author": "Mose",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "smoke": "electron . --smoke-test",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win nsis",
+    "dist:all": "electron-builder --win nsis portable",
+    "mobile:prepare": "node scripts/build-mobile.mjs",
+    "mobile:apk": "cd mobile/android && gradlew.bat assembleRelease --no-daemon",
+    "mobile:test": "node scripts/mobile-smoke.mjs",
+    "site:serve": "node scripts/site-server.mjs",
+    "site:test": "node scripts/site-smoke.mjs",
+    "update:test": "node scripts/update-check-test.mjs"
+  },
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-builder": "26.18.0",
+    "puppeteer-core": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.mose.desktop",
+    "productName": "Mose",
+    "copyright": "Copyright © 2026 Mose",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "electron/**/*",
+      "renderer/**/*",
+      "assets/icon.png",
+      "assets/icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "Mose-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Mose",
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "Mose-Portable-${version}.${ext}"
+    }
+  }
+}
